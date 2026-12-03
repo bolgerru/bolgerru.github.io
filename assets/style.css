@@ -202,6 +202,9 @@ a:hover svg { transform: translate(2px, -2px); }
 .notes p { margin-top: 6px; color: var(--soft); font-size: 1rem; }
 
 /* ---------- first not last ---------- */
+.lead-figures.live-figures { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; margin-top: clamp(28px, 3vw, 44px); padding-top: 16px; border-top: 1px solid var(--line); }
+.live-figures dd { font-size: clamp(2.125rem, 5vw, 4.5rem); }
+.live-figures[hidden], .live-figures div[hidden] { display: none; }
 .feature { margin-top: clamp(32px, 4vw, 56px); }
 .feature-media img { width: 100%; }
 .feature-copy { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap); margin-top: clamp(24px, 3vw, 40px); }

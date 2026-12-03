@@ -87,6 +87,35 @@
     requestAnimationFrame(step);
   };
 
+  // ---------- live First Not Last players; a figure shows only while the game's server gives it ----------
+  const figures = document.querySelector('.live-figures');
+  const paintPlayers = (data) => {
+    const live = (data && data.live) || {};
+    const players = (data && data.players) || {};
+    const counts = { total: players.total || undefined, now: live.online ? live.online_count : undefined, today: players.today };
+    let shown = false;
+    figures.querySelectorAll('[data-players]').forEach((el) => {
+      const n = counts[el.dataset.players];
+      const ok = Number.isInteger(n) && n >= 0;
+      el.parentElement.hidden = !ok;
+      if (ok) el.textContent = fmt.format(n);
+      shown = shown || ok;
+    });
+    figures.hidden = !shown;
+  };
+  const loadPlayers = () => {
+    if (document.hidden) return;
+    fetch('https://firstnotlast.site/site/data')
+      .then((r) => (r.ok ? r.json() : null))
+      .then(paintPlayers)
+      .catch(() => paintPlayers(null));
+  };
+  if (figures) {
+    loadPlayers();
+    setInterval(loadPlayers, 30000);
+    document.addEventListener('visibilitychange', loadPlayers);
+  }
+
   // ---------- live RaceFlow totals; the figures in the HTML stay as the fallback ----------
   fetch('https://teamracing.xyz/api/public-stats')
     .then((r) => (r.ok ? r.json() : null))

@@ -14,8 +14,12 @@ Redesign the whole site in the design-director workflow, keeping all real conten
 - 17 behaviour checks pass: boot, skip, theme, no flash, copy, reduced motion, no JS, main.js blocked, fonts blocked, keyboard, count-up, live totals, three bad-response fallbacks.
 - Design review recorded: fix-then-ship (load 3, one must-fix, self-review only).
 
-## In progress
-Waiting for the `C:\sailing-game` session changing the game UI to finish, then replace `assets/img/fnl-team-race-{900,1600}.{jpg,webp}` with a new First Not Last screenshot (1600x900, same names, update the alt text if the scene changes). Ask before pushing it.
+## Shipped 2026-12-03 (Russell approved)
+- Game server: `sitePlayers` deployed and Nakama restarted 16:42 UTC; feed returned total 447, today 58. `sailing-game` changes (`deploy/nakama/modules/index.js`, `test/presence.test.js`) are still uncommitted there: commit them before any module deploy from a clean checkout. Server rollback copy: `/root/pre-players/index.js`.
+- New First Not Last screenshot in `assets/img/fnl-team-race-*` (game's `capture_screenshots.tscn -- --play-phone --only=downwind`, resized to 1600x900 and 900), alt text updated.
+- Live figures in the First Not Last section (`.live-figures`): players signed up, active now, active today (Irish day), from `https://firstnotlast.site/site/data` every 30s. Hidden when the feed gives nothing.
+- Checked with Playwright, stubbed and real feed, desktop and 360px. Not checked: real phones, Safari, Firefox.
+
 The Browser pane caches `/` hard: append `?fresh=<anything>` or hard-reload, or it can show an old design.
 
 ## Next steps, in order
